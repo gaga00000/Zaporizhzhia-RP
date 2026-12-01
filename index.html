@@ -84,11 +84,14 @@
             transition: 0.2s;
             cursor: pointer;
             border: none;
+            font-size: 0.95rem;
         }
         .btn-primary { background: var(--accent); color: #fff; }
         .btn-primary:hover { background: var(--accent-hover); }
         .btn-tg { background: #24A1DE; color: #fff; }
+        .btn-tg:hover { background: #1e8bc3; }
         .btn-ds { background: #5865F2; color: #fff; }
+        .btn-ds:hover { background: #4752c4; }
         .tab-content { display: none; animation: fadeIn 0.3s ease; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -115,12 +118,23 @@
             width: fit-content;
         }
         .badge-gov { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .badge-media { background: rgba(16, 185, 129, 0.15); color: #34d399; }
         .badge-private { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
         .badge-dev { background: rgba(234, 179, 8, 0.15); color: #facc15; }
         .badge-news { background: rgba(255, 107, 0, 0.15); color: var(--accent); }
         .card.in-dev { opacity: 0.75; border-style: dashed; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; }
+        .dev-banner {
+            background: var(--card);
+            border: 2px dashed var(--accent);
+            border-radius: 16px;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .dev-banner h3 { font-size: 1.8rem; color: var(--accent); margin-bottom: 10px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 650px) { .form-row { grid-template-columns: 1fr; } }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
             padding: 12px;
@@ -128,9 +142,20 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             color: #fff;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
-        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+        .alert-success {
+            display: none;
+            margin-top: 15px;
+            padding: 14px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid #22c55e;
+            color: #4ade80;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
         footer {
             text-align: center;
             padding: 30px;
@@ -150,7 +175,7 @@
             <button class="tab-btn active" onclick="openTab('news', this)" data-i18n="nav_news">Оновлення</button>
             <button class="tab-btn" onclick="openTab('rules', this)" data-i18n="nav_rules">Правила</button>
             <button class="tab-btn" onclick="openTab('factions', this)" data-i18n="nav_factions">Фракції</button>
-            <button class="tab-btn" onclick="openTab('apply', this)" data-i18n="nav_apply">Подати заявку</button>
+            <button class="tab-btn" id="applyNavBtn" onclick="openTab('apply', this)" data-i18n="nav_apply">Подати заявку</button>
         </nav>
         <div class="lang-switch">
             <button class="lang-btn active" onclick="setLang('uk', this)">UA</button>
@@ -158,15 +183,14 @@
         </div>
     </div>
 </header>
-
 <div class="container">
     <div class="hero">
         <h1 data-i18n="hero_title">Ласкаво просимо на ZAPORIZHZHIA RP</h1>
         <p data-i18n="hero_desc">Атмосферний рольовий проєкт. Обирай свій шлях: захищай закон у державних структурах, розвивай приватний бізнес або стань частиною міського життя.</p>
         <div class="btn-group">
-            <a href="https://t.me" target="_blank" class="btn btn-tg" data-i18n="btn_tg">Наш Telegram</a>
-            <a href="#" target="_blank" class="btn btn-ds" data-i18n="btn_ds">Наш Discord</a>
-            <button class="btn btn-primary" onclick="openTab('apply', document.querySelectorAll('.tab-btn'))" data-i18n="btn_apply">Подати анкету</button>
+            <a href="ТВІЙ_ТЕЛЕГРАМ" target="_blank" class="btn btn-tg" data-i18n="btn_tg">Наш Telegram</a>
+            <a href="ТВІЙ_ДІСКОРД" target="_blank" class="btn btn-ds" data-i18n="btn_ds">Наш Discord</a>
+            <button class="btn btn-primary" onclick="openTab('apply', document.getElementById('applyNavBtn'))" data-i18n="btn_apply">Подати анкету</button>
         </div>
     </div>
 
@@ -187,305 +211,259 @@
                     <p data-i18n="news2_desc">Цієї суботи о 19:00 відбудеться відкриття центральної площі та розіграш стартового капіталу серед усіх присутніх гравців.</p>
                 </div>
             </div>
-            <div class="card">
-                <div>
-                    <span class="badge badge-news" data-i18n="badge_imp">ВАЖЛИВО</span>
-                    <h3 data-i18n="news3_title">Оновлення правил серверу</h3>
-                    <p data-i18n="news3_desc">Додано нові пункти щодо взаємодії між державними структурами та приватними компаніями. Обов'язково ознайомтесь перед початком гри.</p>
-                </div>
-            </div>
         </div>
     </div>
 
     <div id="rules" class="tab-content">
-        <h2 style="margin-bottom: 20px;" data-i18n="rules_heading">Основні правила серверу</h2>
-        <div class="grid">
-            <div class="card">
-                <div>
-                    <h3 data-i18n="rule1_title">1. Загальні положення</h3>
-                    <p data-i18n="rule1_desc">1.1. Заборонено використання читів, багів та стороннього ПЗ.<br>1.2. Поважайте інших гравців та адміністрацію.<br>1.3. Заборонено образи рідних та розпалювання ворожнечі.</p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <h3 data-i18n="rule2_title">2. Рольовий процес (RP)</h3>
-                    <p data-i18n="rule2_desc">2.1. DM (DeathMatch) — вбивство без RP-причини суворо заборонено.<br>2.2. MetaGaming (MG) — використання інформації з реального життя в ігровому чаті заборонено.<br>2.3. PowerGaming (PG) — перебільшення фізичних можливостей персонажа.</p>
-                </div>
-            </div>
+        <h2 style="margin-bottom: 20px;" data-i18n="rules_heading">Правила серверу</h2>
+        <div class="dev-banner">
+            <h3 data-i18n="rules_dev_title">🚧 В розробці</h3>
+            <p style="color: var(--muted); max-width: 500px; margin: 0 auto;" data-i18n="rules_dev_desc">Звід правил серверу наразі пишеться адміністрацією та скоро з'явиться на сайті. Слідкуйте за анонсами в нашому Telegram та Discord!</p>
         </div>
     </div>
+
     <div id="factions" class="tab-content">
         <h2 style="margin-bottom: 20px;" data-i18n="factions_heading">Фракції та організації серверу</h2>
         <div class="grid">
             <div class="card">
                 <div>
-                    <span class="badge badge-gov" data-i18n="tag_gov">ДЕРЖ. СТРУКТУРА</span>
-                    <h3 data-i18n="fac_sbu_title">СБУ (Служба безпеки України)</h3>
-                    <p data-i18n="fac_sbu_desc">Контррозвідка, боротьба з тероризмом, захист державної безпеки та проведення секретних спецоперацій.</p>
+                    <span class="badge badge-gov" data-i18n="badge_gov">ДЕРЖ. СТРУКТУРА</span>
+                    <h3 data-i18n="sbu_title">СБУ (Служба безпеки України)</h3>
+                    <p data-i18n="sbu_desc">Контррозвідка, боротьба з тероризмом, захист державної безпеки та проведення секретних спецоперацій.</p>
                 </div>
                 <div class="card-footer"><strong data-i18n="leader_lbl">Лідер:</strong> <span data-i18n="vacant">Вакантно</span></div>
             </div>
 
             <div class="card">
                 <div>
-                    <span class="badge badge-gov" data-i18n="tag_gov">ДЕРЖ. СТРУКТУРА</span>
-                    <h3 data-i18n="fac_npu_title">НПУ (Національна Поліція)</h3>
-                    <p data-i18n="fac_npu_desc">Охорона громадського порядку, патрулювання міста, контроль дорожнього руху та затримання злочинців.</p>
+                    <span class="badge badge-gov" data-i18n="badge_gov">ДЕРЖ. СТРУКТУРА</span>
+                    <h3 data-i18n="npu_title">НПУ (Національна Поліція)</h3>
+                    <p data-i18n="npu_desc">Охорона громадського порядку, патрулювання міста, контроль дорожнього руху та затримання злочинців.</p>
                 </div>
                 <div class="card-footer"><strong data-i18n="leader_lbl">Лідер:</strong> <span data-i18n="vacant">Вакантно</span></div>
             </div>
 
             <div class="card">
                 <div>
-                    <span class="badge badge-gov" data-i18n="tag_gov">ДЕРЖ. СТРУКТУРА</span>
-                    <h3 data-i18n="fac_dbr_title">ДБР (Державне бюро розслідувань)</h3>
-                    <p data-i18n="fac_dbr_desc">Розслідування злочинів, вчинених високопосадовцями, суддями, правоохоронцями та військовими.</p>
+                    <span class="badge badge-gov" data-i18n="badge_gov">ДЕРЖ. СТРУКТУРА</span>
+                    <h3 data-i18n="dbr_title">ДБР (Державне бюро розслідувань)</h3>
+                    <p data-i18n="dbr_desc">Розслідування злочинів, вчинених високопосадовцями, суддями, правоохоронцями та військовими.</p>
                 </div>
                 <div class="card-footer"><strong data-i18n="leader_lbl">Лідер:</strong> <span data-i18n="vacant">Вакантно</span></div>
             </div>
 
             <div class="card">
                 <div>
-                    <span class="badge badge-gov" data-i18n="tag_gov">ДЕРЖ. СТРУКТУРА</span>
-                    <h3 data-i18n="fac_dsns_title">ДСНС (Служба з надзвичайних ситуацій)</h3>
-                    <p data-i18n="fac_dsns_desc">Ліквідація пожеж, рятувальні операції, розмінування територій та допомога громадянам під час НС.</p>
+                    <span class="badge badge-gov" data-i18n="badge_gov">ДЕРЖ. СТРУКТУРА</span>
+                    <h3 data-i18n="dsns_title">ДСНС (Служба з надзвичайних ситуацій)</h3>
+                    <p data-i18n="dsns_desc">Ліквідація пожеж, рятувальні операції, розмінування територій та допомога громадянам під час НС.</p>
                 </div>
                 <div class="card-footer"><strong data-i18n="leader_lbl">Лідер:</strong> <span data-i18n="vacant">Вакантно</span></div>
             </div>
 
             <div class="card">
                 <div>
-                    <span class="badge badge-gov" data-i18n="tag_gov">ДЕРЖ. СТРУКТУРА</span>
-                    <h3 data-i18n="fac_gov_title">Уряд (Правительство)</h3>
-                    <p data-i18n="fac_gov_desc">Управління містом та областю, контроль бюджету, видача ліцензій, створення законів та організація заходів.</p>
+                    <span class="badge badge-gov" data-i18n="badge_gov">ДЕРЖ. СТРУКТУРА</span>
+                    <h3 data-i18n="gov_title">Уряд (Правительство)</h3>
+                    <p data-i18n="gov_desc">Управління містом та областю, контроль бюджету, видача ліцензій, створення законів та організація заходів.</p>
                 </div>
                 <div class="card-footer"><strong data-i18n="leader_lbl">Лідер:</strong> <span data-i18n="vacant">Вакантно</span></div>
             </div>
 
             <div class="card">
                 <div>
-                    <span class="badge badge-gov" data-i18n="tag_media">МЕДІА / ІНФО</span>
-                    <h3 data-i18n="fac_zmi_title">ЗМІ (Засоби масової інформації)</h3>
-                    <p data-i18n="fac_zmi_desc">Проведення прямих ефірів, репортажі з місця подій, інтерв'ю з відомими людьми та публікація оголошень.</p>
+                    <span class="badge badge-media" data-i18n="badge_media">МЕДІА / ІНФО</span>
+                    <h3 data-i18n="zmi_title">ЗМІ (Засоби масової інформації)</h3>
+                    <p data-i18n="zmi_desc">Проведення прямих ефірів, репортажі з місця подій, інтерв'ю з відомими людьми та публікація оголошень.</p>
                 </div>
                 <div class="card-footer"><strong data-i18n="leader_lbl">Лідер:</strong> <span data-i18n="vacant">Вакантно</span></div>
             </div>
 
-            <div class="card">
+            <div class="card" style="border-color: #a855f7;">
                 <div>
-                    <span class="badge badge-private" data-i18n="tag_private">ПРИВАТНА КОМПАНІЯ</span>
-                    <h3>PaTecs</h3>
-                    <p data-i18n="fac_patecs_desc">Приватна комерційна корпорація. Надання спеціалізованих послуг, технологічні розробки, логістика та бізнес-проєкти.</p>
+                    <span class="badge badge-private" data-i18n="badge_private">ПРИВАТНА КОМПАНІЯ</span>
+                    <h3>PaTecs (Патекс)</h3>
+                    <p data-i18n="patecs_desc">Приватна комерційна корпорація. Надання спеціалізованих послуг, технологічні розробки, логістика та бізнес-проєкти.</p>
                 </div>
-                <div class="card-footer"><strong data-i18n="owner_lbl">Власник / Лідер:</strong> <span data-i18n="vacant">Вакантно</span></div>
+                <div class="card-footer"><strong data-i18n="owner_lbl">Власник:</strong> <span style="color: #c084fc; font-weight: bold;">@kovalcar</span></div>
             </div>
 
             <div class="card in-dev">
                 <div>
-                    <span class="badge badge-dev" data-i18n="tag_dev">У РОЗРОБЦІ / СКОРО</span>
-                    <h3 data-i18n="fac_nabu_title">НАБУ (Національне антикорупційне бюро)</h3>
-                    <p data-i18n="fac_nabu_desc">Фракція ще не додана на сервер і перебуває на етапі розробки. Буде відкрита в майбутніх оновленнях проєкту!</p>
+                    <span class="badge badge-dev" data-i18n="badge_dev">У РОЗРОБЦІ / СКОРО</span>
+                    <h3 data-i18n="nabu_title">НАБУ (Національне антикорупційне бюро)</h3>
+                    <p data-i18n="nabu_desc">Фракція ще не додана на сервер і перебуває на етапі розробки. Буде відкрита в майбутніх оновленнях проєкту!</p>
                 </div>
-                <div class="card-footer"><strong data-i18n="status_lbl">Статус:</strong> <span style="color: #facc15;" data-i18n="in_progress">З'явиться пізніше</span></div>
+                <div class="card-footer"><strong data-i18n="status_lbl">Статус:</strong> <span data-i18n="soon">З'явиться пізніше</span></div>
             </div>
         </div>
     </div>
-
     <div id="apply" class="tab-content">
-        <div class="card" style="max-width: 600px; margin: 0 auto;">
-            <h2 style="margin-bottom: 15px;" data-i18n="form_title">Швидка анкета гравця / лідера</h2>
-            <p style="color: var(--muted); margin-bottom: 20px;" data-i18n="form_desc">Заповніть форму нижче. Після натискання кнопки текст заявки скопіюється, і ви зможете одразу відправити його в наш Telegram.</p>
-            <div class="form-group">
-                <label data-i18n="lbl_nick">Ваш ігровий нікнейм (Ім'я_Прізвище):</label>
-                <input type="text" id="nick" placeholder="Taras_Shevchenko">
-            </div>
-            <div class="form-group">
-                <label data-i18n="lbl_age">Ваш вік (OOC):</label>
-                <input type="number" id="age" placeholder="16">
-            </div>
-            <div class="form-group">
-                <label data-i18n="lbl_role">Куди подаєте заявку?</label>
-                <select id="role">
-                    <option value="Вайтлист / Вступ у фракцію" data-i18n="opt_wl">Вайтлист / Вступ у фракцію</option>
-                    <option value="Лідер фракції" data-i18n="opt_leader">Лідер фракції</option>
-                    <option value="Адміністратор / Хелпер" data-i18n="opt_admin">Адміністратор / Хелпер</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label data-i18n="lbl_bio">Ваш досвід у RP та бажана фракція:</label>
-                <textarea id="bio" rows="4" placeholder="..."></textarea>
-            </div>
-            <button class="btn btn-primary" style="width: 100%;" onclick="sendForm()" data-i18n="btn_submit">Сформувати заявку та перейти в Telegram</button>
+        <h2 style="margin-bottom: 10px;" data-i18n="apply_heading">Анкета гравця / лідера</h2>
+        <p style="color: var(--muted); margin-bottom: 20px;" data-i18n="apply_sub">Заповніть форму нижче. Після натискання кнопки текст заявки автоматично скопіюється в буфер обміну, і відкриється наш Telegram для відправки.</p>
+        <div class="card">
+            <form id="rpForm" onsubmit="handleApply(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="lbl_nick">Ваш ігровий нікнейм (Ім'я_Прізвище):</label>
+                        <input type="text" id="nick" placeholder="Taras_Koval" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lbl_age">Ваш реальний вік (OOC):</label>
+                        <input type="number" id="age" min="12" max="99" placeholder="16" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="lbl_tg">Ваш Telegram (@username):</label>
+                        <input type="text" id="tgUser" placeholder="@username" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lbl_ds">Ваш Discord (логін):</label>
+                        <input type="text" id="dsUser" placeholder="username" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="lbl_role">Куди подаєте заявку?</label>
+                        <select id="roleSelect">
+                            <option value="Вайтлист / Вступ у держ. фракцію" data-i18n="opt_1">Вайтлист / Вступ у держ. фракцію</option>
+                            <option value="Лідер фракції" data-i18n="opt_2">Лідер фракції (СБУ, НПУ, ДБР, ДСНС, Уряд, ЗМІ)</option>
+                            <option value="Приватна компанія PaTecs (@kovalcar)" data-i18n="opt_3">Приватна компанія PaTecs (Патекс)</option>
+                            <option value="Адміністратор / Хелпер" data-i18n="opt_4">Адміністратор / Хелпер</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lbl_online">Середній онлайн на день (годин):</label>
+                        <input type="text" id="online" placeholder="3-5 годин" required>
+                    </div>
+                </div>
+
+                    <label data-i18n="lbl_exp">Ваш досвід у RP, бажана фракція та чому саме ви:</label>
+                    <textarea id="exp" rows="4" placeholder="Напишіть, на яких проєктах грали, яку фракцію обрали та які маєте ідеї..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.05rem;" data-i18n="btn_submit">Сформувати заявку та перейти в Telegram</button>
+                <div id="successAlert" class="alert-success" data-i18n="alert_ok">✅ Заявку скопійовано! Тепер просто вставте її (Ctrl+V) у повідомлення в нашому Telegram.</div>
+            </form>
         </div>
     </div>
 </div>
 
 <footer>
-    <span data-i18n="footer_text">© 2026 ZAPORIZHZHIA RP. Усі права захищено.</span>
+    © 2026 ZAPORIZHZHIA RP. Усі права захищено.
 </footer>
+
 <script>
-    const translations = {
+    const TELEGRAM_LINK = "ТВІЙ_ТЕЛЕГРАМ";
+
+    const i18n = {
         uk: {
-            nav_news: "Оновлення",
-            nav_rules: "Правила",
-            nav_factions: "Фракції",
-            nav_apply: "Подати заявку",
+            nav_news: "Оновлення", nav_rules: "Правила", nav_factions: "Фракції", nav_apply: "Подати заявку",
             hero_title: "Ласкаво просимо на ZAPORIZHZHIA RP",
             hero_desc: "Атмосферний рольовий проєкт. Обирай свій шлях: захищай закон у державних структурах, розвивай приватний бізнес або стань частиною міського життя.",
-            btn_tg: "Наш Telegram",
-            btn_ds: "Наш Discord",
-            btn_apply: "Подати анкету",
-            news_heading: "Останні оновлення та новини",
-            badge_upd: "ОНОВЛЕННЯ 1.0",
+            btn_tg: "Наш Telegram", btn_ds: "Наш Discord", btn_apply: "Подати анкету",
+            news_heading: "Останні оновлення та новини", badge_upd: "ОНОВЛЕННЯ 1.0",
             news1_title: "Відкриття сервера та набір лідерів",
             news1_desc: "Ми запускаємо перший сезон! Відкрито набір на посади лідерів фракцій та адміністрації проєкту. Встигни подати заявку у відповідному розділі.",
-            badge_event: "ПОДІЯ",
-            news2_title: "Міський турнір та розіграш",
+            badge_event: "ПОДІЯ", news2_title: "Міський турнір та розіграш",
             news2_desc: "Цієї суботи о 19:00 відбудеться відкриття центральної площі та розіграш стартового капіталу серед усіх присутніх гравців.",
-            badge_imp: "ВАЖЛИВО",
-            news3_title: "Оновлення правил серверу",
-            news3_desc: "Додано нові пункти щодо взаємодії між державними структурами та приватними компаніями. Обов'язково ознайомтесь перед початком гри.",
-            rules_heading: "Основні правила серверу",
-            rule1_title: "1. Загальні положення",
-            rule1_desc: "1.1. Заборонено використання читів, багів та стороннього ПЗ.<br>1.2. Поважайте інших гравців та адміністрацію.<br>1.3. Заборонено образи рідних та розпалювання ворожнечі.",
-            rule2_title: "2. Рольовий процес (RP)",
-            rule2_desc: "2.1. DM (DeathMatch) — вбивство без RP-причини суворо заборонено.<br>2.2. MetaGaming (MG) — використання інформації з реального життя в ігровому чаті заборонено.<br>2.3. PowerGaming (PG) — перебільшення фізичних можливостей персонажа.",
-            factions_heading: "Фракції та організації серверу",
-            tag_gov: "ДЕРЖ. СТРУКТУРА",
-            tag_media: "МЕДІА / ІНФО",
-            tag_private: "ПРИВАТНА КОМПАНІЯ",
-            tag_dev: "У РОЗРОБЦІ / СКОРО",
-            leader_lbl: "Лідер:",
-            owner_lbl: "Власник / Лідер:",
-            status_lbl: "Статус:",
-            vacant: "Вакантно",
-            in_progress: "З'явиться пізніше",
-            fac_sbu_title: "СБУ (Служба безпеки України)",
-            fac_sbu_desc: "Контррозвідка, боротьба з тероризмом, захист державної безпеки та проведення секретних спецоперацій.",
-            fac_npu_title: "НПУ (Національна Поліція)",
-            fac_npu_desc: "Охорона громадського порядку, патрулювання міста, контроль дорожнього руху та затримання злочинців.",
-            fac_dbr_title: "ДБР (Державне бюро розслідувань)",
-            fac_dbr_desc: "Розслідування злочинів, вчинених високопосадовцями, суддями, правоохоронцями та військовими.",
-            fac_dsns_title: "ДСНС (Служба з надзвичайних ситуацій)",
-            fac_dsns_desc: "Ліквідація пожеж, рятувальні операції, розмінування територій та допомога громадянам під час НС.",
-            fac_gov_title: "Уряд (Правительство)",
-            fac_gov_desc: "Управління містом та областю, контроль бюджету, видача ліцензій, створення законів та організація заходів.",
-            fac_zmi_title: "ЗМІ (Засоби масової інформації)",
-            fac_zmi_desc: "Проведення прямих ефірів, репортажі з місця подій, інтерв'ю з відомими людьми та публікація оголошень.",
-            fac_patecs_desc: "Приватна комерційна корпорація. Надання спеціалізованих послуг, технологічні розробки, логістика та бізнес-проєкти.",
-            fac_nabu_title: "НАБУ (Національне антикорупційне бюро)",
-            fac_nabu_desc: "Фракція ще не додана на сервер і перебуває на етапі розробки. Буде відкрита в майбутніх оновленнях проєкту!",
-            form_title: "Швидка анкета гравця / лідера",
-            form_desc: "Заповніть форму нижче. Після натискання кнопки текст заявки скопіюється, і ви зможете одразу відправити його в наш Telegram.",
-            lbl_nick: "Ваш ігровий нікнейм (Ім'я_Прізвище):",
-            lbl_age: "Ваш вік (OOC):",
-            lbl_role: "Куди подаєте заявку?",
-            opt_wl: "Вайтлист / Вступ у фракцію",
-            opt_leader: "Лідер фракції",
-            opt_admin: "Адміністратор / Хелпер",
-            lbl_bio: "Ваш досвід у RP та бажана фракція:",
+            rules_heading: "Правила серверу", rules_dev_title: "🚧 В розробці",
+            rules_dev_desc: "Звід правил серверу наразі пишеться адміністрацією та скоро з'явиться на сайті. Слідкуйте за анонсами в нашому Telegram та Discord!",
+            factions_heading: "Фракції та організації серверу", badge_gov: "ДЕРЖ. СТРУКТУРА",
+            badge_media: "МЕДІА / ІНФО", badge_private: "ПРИВАТНА КОМПАНІЯ", badge_dev: "У РОЗРОБЦІ / СКОРО",
+            sbu_title: "СБУ (Служба безпеки України)", sbu_desc: "Контррозвідка, боротьба з тероризмом, захист державної безпеки та проведення секретних спецоперацій.",
+            npu_title: "НПУ (Національна Поліція)", npu_desc: "Охорона громадського порядку, патрулювання міста, контроль дорожнього руху та затримання злочинців.",
+            dbr_title: "ДБР (Державне бюро розслідувань)", dbr_desc: "Розслідування злочинів, вчинених високопосадовцями, суддями, правоохоронцями та військовими.",
+            dsns_title: "ДСНС (Служба з надзвичайних ситуацій)", dsns_desc: "Ліквідація пожеж, рятувальні операції, розмінування територій та допомога громадянам під час НС.",
+            gov_title: "Уряд (Правительство)", gov_desc: "Управління містом та областю, контроль бюджету, видача ліцензій, створення законів та організація заходів.",
+            zmi_title: "ЗМІ (Засоби масової інформації)", zmi_desc: "Проведення прямих ефірів, репортажі з місця подій, інтерв'ю з відомими людьми та публікація оголошень.",
+            patecs_desc: "Приватна комерційна корпорація. Надання спеціалізованих послуг, технологічні розробки, логістика та бізнес-проєкти.",
+            nabu_title: "НАБУ (Національне антикорупційне бюро)", nabu_desc: "Фракція ще не додана на сервер і перебуває на етапі розробки. Буде відкрита в майбутніх оновленнях проєкту!",
+            leader_lbl: "Лідер:", owner_lbl: "Власник:", status_lbl: "Статус:", vacant: "Вакантно", soon: "З'явиться пізніше",
+            apply_heading: "Анкета гравця / лідера",
+            apply_sub: "Заповніть форму нижче. Після натискання кнопки текст заявки автоматично скопіюється в буфер обміну, і відкриється наш Telegram для відправки.",
+            lbl_nick: "Ваш ігровий нікнейм (Ім'я_Прізвище):", lbl_age: "Ваш реальний вік (OOC):",
+            lbl_tg: "Ваш Telegram (@username):", lbl_ds: "Ваш Discord (логін):",
+            lbl_role: "Куди подаєте заявку?", opt_1: "Вайтлист / Вступ у держ. фракцію",
+            opt_2: "Лідер фракції (СБУ, НПУ, ДБР, ДСНС, Уряд, ЗМІ)", opt_3: "Приватна компанія PaTecs (Патекс)",
+            opt_4: "Адміністратор / Хелпер", lbl_online: "Середній онлайн на день (годин):",
+            lbl_exp: "Ваш досвід у RP, бажана фракція та чому саме ви:",
             btn_submit: "Сформувати заявку та перейти в Telegram",
-            footer_text: "© 2026 ZAPORIZHZHIA RP. Усі права захищено.",
-            alert_msg: "Анкету скопійовано! Зараз відкриється Telegram — просто вставте (Ctrl+V) та надішліть повідомлення адміністратору."
+            alert_ok: "✅ Заявку скопійовано! Тепер просто вставте її (Ctrl+V) у повідомлення в нашому Telegram."
         },
         ru: {
-            nav_news: "Обновления",
-            nav_rules: "Правила",
-            nav_factions: "Фракции",
-            nav_apply: "Подать заявку",
+            nav_news: "Обновления", nav_rules: "Правила", nav_factions: "Фракции", nav_apply: "Подать заявку",
             hero_title: "Добро пожаловать на ZAPORIZHZHIA RP",
             hero_desc: "Атмосферный ролевой проект. Выбирай свой путь: защищай закон в госструктурах, развивай частный бизнес или стань частью городской жизни.",
-            btn_tg: "Наш Telegram",
-            btn_ds: "Наш Discord",
-            btn_apply: "Подать анкету",
-            news_heading: "Последние обновления и новости",
-            badge_upd: "ОБНОВЛЕНИЕ 1.0",
+            btn_tg: "Наш Telegram", btn_ds: "Наш Discord", btn_apply: "Подать анкету",
+            news_heading: "Последние обновления и новости", badge_upd: "ОБНОВЛЕНИЕ 1.0",
             news1_title: "Открытие сервера и набор лидеров",
-            news1_desc: "Мы запускаем первый сезон! Открыт набор на посты лидеров фракций и администрации проекта. Успей подать заявку в соответствующем разделе.",
-            badge_event: "СОБЫТИЕ",
-            news2_title: "Городской турнир и розыгрыш",
+            news1_desc: "Мы запускаем первый сезон! Открыт набор на должности лидеров фракций и администрации проекта. Успей подать заявку в соответствующем разделе.",
+            badge_event: "СОБЫТИЕ", news2_title: "Городской турнир и розыгрыш",
             news2_desc: "В эту субботу в 19:00 состоится открытие центральной площади и розыгрыш стартового капитала среди всех присутствующих игроков.",
-            badge_imp: "ВАЖНО",
-            news3_title: "Обновление правил сервера",
-            news3_desc: "Добавлены новые пункты по взаимодействию между государственными структурами и частными компаниями. Обязательно ознакомьтесь перед игрой.",
-            rules_heading: "Основные правила сервера",
-            rule1_title: "1. Общие положения",
-            rule1_desc: "1.1. Запрещено использование читов, багов и стороннего ПО.<br>1.2. Уважайте других игроков и администрацию.<br>1.3. Запрещены оскорбления родных и разжигание розни.",
-            rule2_title: "2. Ролевой процесс (RP)",
-            rule2_desc: "2.1. DM (DeathMatch) — убийство без RP-причины строго запрещено.<br>2.2. MetaGaming (MG) — использование информации из реальной жизни в игровом чате запрещено.<br>2.3. PowerGaming (PG) — преувеличение физических возможностей персонажа.",
-            factions_heading: "Фракции и организации сервера",
-            tag_gov: "ГОС. СТРУКТУРА",
-            tag_media: "МЕДИА / ИНФО",
-            tag_private: "ЧАСТНАЯ КОМПАНИЯ",
-            tag_dev: "В РАЗРАБОТКЕ / СКОРО",
-            leader_lbl: "Лидер:",
-            owner_lbl: "Владелец / Лидер:",
-            status_lbl: "Статус:",
-            vacant: "Вакантно",
-            in_progress: "Появится позже",
-            fac_sbu_title: "СБУ (Служба безопасности Украины)",
-            fac_sbu_desc: "Контрразведка, борьба с терроризмом, защита государственной безопасности и проведение секретных спецопераций.",
-            fac_npu_title: "НПУ (Национальная Полиция)",
-            fac_npu_desc: "Охрана общественного порядка, патрулирование города, контроль дорожного движения и задержание преступников.",
-            fac_dbr_title: "ГБР / ДБР (Государственное бюро расследований)",
-            fac_dbr_desc: "Расследование преступлений, совершенных высокопоставленными чиновниками, судьями, правоохранителями и военными.",
-            fac_dsns_title: "ГСЧС / ДСНС (Служба по чрезвычайным ситуациям)",
-            fac_dsns_desc: "Ликвидация пожаров, спасательные операции, разминирование территорий и помощь гражданам при ЧС.",
-            fac_gov_title: "Правительство",
-            fac_gov_desc: "Управление городом и областью, контроль бюджета, выдача лицензий, создание законов и организация мероприятий.",
-            fac_zmi_title: "СМИ / ЗМІ (Средства массовой информации)",
-            fac_zmi_desc: "Проведение прямых эфиров, репортажи с места событий, интервью с известными людьми и публикация объявлений.",
-            fac_patecs_desc: "Частная коммерческая корпорация. Предоставление специализированных услуг, технологические разработки, логистика и бизнес-проекты.",
-            fac_nabu_title: "НАБУ (Национальное антикоррупционное бюро)",
-            fac_nabu_desc: "Фракция ещё не добавлена на сервер и находится на этапе разработки. Будет открыта в будущих обновлениях проекта!",
-            form_title: "Быстрая анкета игрока / лидера",
-            form_desc: "Заполните форму ниже. После нажатия кнопки текст заявки скопируется, и вы сможете сразу отправить его в наш Telegram.",
-            lbl_nick: "Ваш игровой никнейм (Имя_Фамилия):",
-            lbl_age: "Ваш возраст (OOC):",
-            lbl_role: "Куда подаете заявку?",
-            opt_wl: "Вайтлист / Вступление во фракцию",
-            opt_leader: "Лидер фракции",
-            opt_admin: "Администратор / Хелпер",
-            lbl_bio: "Ваш опыт в RP и желаемая фракция:",
+            rules_heading: "Правила сервера", rules_dev_title: "🚧 В разработке",
+            rules_dev_desc: "Свод правил сервера сейчас пишется администрацией и скоро появится на сайте. Следите за анонсами в нашем Telegram и Discord!",
+            factions_heading: "Фракции и организации сервера", badge_gov: "ГОС. СТРУКТУРА",
+            badge_media: "МЕДИА / ИНФО", badge_private: "ЧАСТНАЯ КОМПАНИЯ", badge_dev: "В РАЗРАБОТКЕ / СКОРО",
+            sbu_title: "СБУ (Служба безопасности Украины)", sbu_desc: "Контрразведка, борьба с терроризмом, защита государственной безопасности и проведение секретных спецопераций.",
+            npu_title: "НПУ (Национальная Полиция)", npu_desc: "Охрана общественного порядка, патрулирование города, контроль дорожного движения и задержание преступников.",
+            dbr_title: "ГБР (Государственное бюро расследований)", dbr_desc: "Расследование преступлений, совершенных высокопоставленными чиновниками, судьями, правоохранителями и военными.",
+            dsns_title: "ГСЧС (Служба по чрезвычайным ситуациям)", dsns_desc: "Ликвидация пожаров, спасательные операции, разминирование территорий и помощь гражданам во время ЧС.",
+            gov_title: "Правительство", gov_desc: "Управление городом и областью, контроль бюджета, выдача лицензий, создание законов и организация мероприятий.",
+            zmi_title: "СМИ (Средства массовой информации)", zmi_desc: "Проведение прямых эфиров, репортажи с места событий, интервью с известными людьми и публикация объявлений.",
+            patecs_desc: "Частная коммерческая корпорация. Оказание специализированных услуг, технологические разработки, логистика и бизнес-проекты.",
+            nabu_title: "НАБУ (Национальное антикоррупционное бюро)", nabu_desc: "Фракция еще не добавлена на сервер и находится на этапе разработки. Будет открыта в будущих обновлениях проекта!",
+            leader_lbl: "Лидер:", owner_lbl: "Владелец:", status_lbl: "Статус:", vacant: "Вакантно", soon: "Появится позже",
+            apply_heading: "Анкета игрока / лидера",
+            apply_sub: "Заполните форму ниже. После нажатия кнопки текст заявки автоматически скопируется в буфер обмена, и откроется наш Telegram для отправки.",
+            lbl_nick: "Ваш игровой никнейм (Имя_Фамилия):", lbl_age: "Ваш реальный возраст (OOC):",
+            lbl_tg: "Ваш Telegram (@username):", lbl_ds: "Ваш Discord (логин):",
+            lbl_role: "Куда подаете заявку?", opt_1: "Вайтлист / Вступление в гос. фракцию",
+            opt_2: "Лидер фракции (СБУ, НПУ, ГБР, ГСЧС, Правительство, СМИ)", opt_3: "Частная компания PaTecs (Патекс)",
+            opt_4: "Администратор / Хелпер", lbl_online: "Средний онлайн в день (часов):",
+            lbl_exp: "Ваш опыт в RP, желаемая фракция и почему именно вы:",
             btn_submit: "Сформировать заявку и перейти в Telegram",
-            footer_text: "© 2026 ZAPORIZHZHIA RP. Все права защищены.",
-            alert_msg: "Анкета скопирована! Сейчас откроется Telegram — просто вставьте (Ctrl+V) и отправьте сообщение администратору."
+            alert_ok: "✅ Заявка скопирована! Теперь просто вставьте ее (Ctrl+V) в сообщение в нашем Telegram."
         }
     };
 
-    let currentLang = 'uk';
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (btn) btn.classList.add('active');
+    }
 
-    function setLang(lang, btnElement) {
-        currentLang = lang;
-        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-        btnElement.classList.add('active');
-
+    function setLang(lang, btn) {
+        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+        btn.classList.add('active');
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (translations[lang][key]) {
-                el.innerHTML = translations[lang][key];
-            }
+            if (i18n[lang][key]) el.textContent = i18n[lang][key];
         });
     }
 
-    function openTab(tabId, btnElement) {
-        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        if(btnElement) btnElement.classList.add('active');
-    }
+    function handleApply(e) {
+        e.preventDefault();
+        const formText = 
+            `📋 НОВА ЗАЯВКА | ZAPORIZHZHIA RP\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `👤 Нікнейм: ${document.getElementById('nick').value}\n` +
+            `🎂 Вік (OOC): ${document.getElementById('age').value}\n` +
+            `📱 Telegram: ${document.getElementById('tgUser').value}\n` +
+            `💬 Discord: ${document.getElementById('dsUser').value}\n` +
+            `🎯 Напрямок: ${document.getElementById('roleSelect').value}\n` +
+            `⏱ Онлайн: ${document.getElementById('online').value}\n` +
+            `📝 Досвід та деталі:\n${document.getElementById('exp').value}`;
 
-    function sendForm() {
-        const nick = document.getElementById('nick').value || 'Не вказано';
-        const age = document.getElementById('age').value || 'Не вказано';
-        const role = document.getElementById('role').value;
-        const bio = document.getElementById('bio').value || 'Не вказано';
-
-        const text = `📝 Нова заявка ZAPORIZHZHIA RP:\n👤 Нік: ${nick}\n🎂 Вік: ${age}\n🎯 Напрямок: ${role}\n📖 Про себе / Фракція: ${bio}`;
-        
-        navigator.clipboard.writeText(text).then(() => {
-            alert(translations[currentLang].alert_msg);
-            window.open('https://t.me', '_blank');
+        navigator.clipboard.writeText(formText).then(() => {
+            document.getElementById('successAlert').style.display = 'block';
+            if (TELEGRAM_LINK && TELEGRAM_LINK !== "ТВІЙ_ТЕЛЕГРАМ") {
+                setTimeout(() => window.open(TELEGRAM_LINK, '_blank'), 800);
+            }
         });
     }
 </script>
