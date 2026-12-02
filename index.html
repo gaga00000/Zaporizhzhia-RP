@@ -131,11 +131,25 @@
             text-align: center;
         }
         .dev-banner h3 { font-size: 1.8rem; color: var(--accent); margin-bottom: 10px; }
+        
+        /* Стилі для покращеної анкети */
+        .form-section-title {
+            font-size: 1.05rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin: 22px 0 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        .form-section-title:first-child { margin-top: 0; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         @media (max-width: 650px) { .form-row { grid-template-columns: 1fr; } }
         .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
-        .form-group input, .form-group select, .form-group textarea {
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select,
+        .form-group textarea {
             width: 100%;
             padding: 12px;
             background: #0f1117;
@@ -145,6 +159,48 @@
             font-size: 0.95rem;
         }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+
+        /* Кнопки-перемикачі Так / Ні */
+        .yn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .yn-option { position: relative; }
+        .yn-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .yn-option span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 14px;
+            background: #0f1117;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            user-select: none;
+        }
+        .yn-option span:hover { border-color: #475569; color: #fff; }
+        .yn-option input[type="radio"]:checked + span.yes-pill {
+            background: rgba(34, 197, 94, 0.16);
+            border-color: #22c55e;
+            color: #4ade80;
+        }
+        .yn-option input[type="radio"]:checked + span.no-pill {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: #ef4444;
+            color: #f87171;
+        }
+
         .alert-success {
             display: none;
             margin-top: 15px;
@@ -183,6 +239,7 @@
         </div>
     </div>
 </header>
+
 <div class="container">
     <div class="hero">
         <h1 data-i18n="hero_title">Ласкаво просимо на ZAPORIZHZHIA RP</h1>
@@ -298,11 +355,16 @@
             </div>
         </div>
     </div>
+
     <div id="apply" class="tab-content">
         <h2 style="margin-bottom: 10px;" data-i18n="apply_heading">Анкета гравця / лідера</h2>
         <p style="color: var(--muted); margin-bottom: 20px;" data-i18n="apply_sub">Заповніть форму нижче. Після натискання кнопки текст заявки автоматично скопіюється в буфер обміну, і відкриється наш Telegram для відправки.</p>
+        
         <div class="card">
             <form id="rpForm" onsubmit="handleApply(event)">
+                
+                <div class="form-section-title" data-i18n="sec_contacts">1. Основна інформація та контакти</div>
+                
                 <div class="form-row">
                     <div class="form-group">
                         <label data-i18n="lbl_nick">Ваш ігровий нікнейм (Ім'я_Прізвище):</label>
@@ -325,25 +387,144 @@
                     </div>
                 </div>
 
+                <div class="form-section-title" data-i18n="sec_target">2. Напрямок заявки та онлайн</div>
+
                 <div class="form-row">
                     <div class="form-group">
-                        <label data-i18n="lbl_role">Куди подаєте заявку?</label>
-                        <select id="roleSelect">
-                            <option value="Вайтлист / Вступ у держ. фракцію" data-i18n="opt_1">Вайтлист / Вступ у держ. фракцію</option>
-                            <option value="Лідер фракції" data-i18n="opt_2">Лідер фракції (СБУ, НПУ, ДБР, ДСНС, Уряд, ЗМІ)</option>
-                            <option value="Приватна компанія PaTecs (@kovalcar)" data-i18n="opt_3">Приватна компанія PaTecs (Патекс)</option>
-                            <option value="Адміністратор / Хелпер" data-i18n="opt_4">Адміністратор / Хелпер</option>
+                        <label data-i18n="lbl_role">Куди саме ви подаєте анкету?</label>
+                        <select id="roleSelect" required>
+                            <option value="" disabled selected data-i18n="opt_default">-- Оберіть напрямок зі списку --</option>
+                            <optgroup label="Загальне" data-i18n-group="grp_gen">
+                                <option value="Вайтлист / Звичайний гравець" data-i18n="opt_wl">Вайтлист / Звичайний гравець</option>
+                                <option value="Адміністратор / Хелпер проєкту" data-i18n="opt_adm">Адміністратор / Хелпер проєкту</option>
+                            </optgroup>
+                            <optgroup label="Вступ у фракцію / компанію" data-i18n-group="grp_join">
+                                <option value="Вступ у СБУ" data-i18n="opt_j_sbu">Вступ у СБУ (Служба безпеки)</option>
+                                <option value="Вступ у НПУ" data-i18n="opt_j_npu">Вступ у НПУ (Національна Поліція)</option>
+                                <option value="Вступ у ДБР" data-i18n="opt_j_dbr">Вступ у ДБР (Бюро розслідувань)</option>
+                                <option value="Вступ у ДСНС" data-i18n="opt_j_dsns">Вступ у ДСНС (Рятувальники)</option>
+                                <option value="Вступ в Уряд" data-i18n="opt_j_gov">Вступ в Уряд (Правительство)</option>
+                                <option value="Вступ у ЗМІ" data-i18n="opt_j_zmi">Вступ у ЗМІ (Медіа)</option>
+                                <option value="Приватна компанія PaTecs (@kovalcar)" data-i18n="opt_j_patecs">Приватна компанія PaTecs (Патекс)</option>
+                            </optgroup>
+                            <optgroup label="Посада Лідера фракції" data-i18n-group="grp_lead">
+                                <option value="Лідер СБУ" data-i18n="opt_l_sbu">Лідер фракції: СБУ</option>
+                                <option value="Лідер НПУ" data-i18n="opt_l_npu">Лідер фракції: НПУ</option>
+                                <option value="Лідер ДБР" data-i18n="opt_l_dbr">Лідер фракції: ДБР</option>
+                                <option value="Лідер ДСНС" data-i18n="opt_l_dsns">Лідер фракції: ДСНС</option>
+                                <option value="Лідер Уряду" data-i18n="opt_l_gov">Лідер фракції: Уряд</option>
+                                <option value="Лідер ЗМІ" data-i18n="opt_l_zmi">Лідер фракції: ЗМІ</option>
+                            </optgroup>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label data-i18n="lbl_online">Середній онлайн на день (годин):</label>
-                        <input type="text" id="online" placeholder="3-5 годин" required>
+                        <label data-i18n="lbl_online">Середній онлайн на день:</label>
+                        <select id="online" required>
+                            <option value="1-2 години на день" data-i18n="onl_1">1–2 години на день</option>
+                            <option value="3-4 години на день" selected data-i18n="onl_2">3–4 години на день</option>
+                            <option value="5-7 годин на день" data-i18n="onl_3">5–7 годин на день</option>
+                            <option value="8+ годин на день" data-i18n="onl_4">8+ годин на день</option>
+                        </select>
                     </div>
                 </div>
 
+                <div class="form-section-title" data-i18n="sec_yn">3. Швидкі питання (оберіть Так або Ні)</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="q_mic">Чи є у вас робочий мікрофон?</label>
+                        <div class="yn-group">
+                            <label class="yn-option">
+                                <input type="radio" name="q_mic" value="Так" checked>
+                                <span class="yes-pill" data-i18n="btn_yes">✅ Так</span>
+                            </label>
+                            <label class="yn-option">
+                                <input type="radio" name="q_mic" value="Ні">
+                                <span class="no-pill" data-i18n="btn_no">❌ Ні</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="q_rp_exp">Чи маєте ви вже досвід гри на RP-проєктах?</label>
+                        <div class="yn-group">
+                            <label class="yn-option">
+                                <input type="radio" name="q_rp_exp" value="Так" checked>
+                                <span class="yes-pill" data-i18n="btn_yes">✅ Так</span>
+                            </label>
+                            <label class="yn-option">
+                                <input type="radio" name="q_rp_exp" value="Ні">
+                                <span class="no-pill" data-i18n="btn_no">❌ Ні</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="q_rules">Чи знаєте базові RP-терміни (DM, DB, MG, PG, RK)?</label>
+                        <div class="yn-group">
+                            <label class="yn-option">
+                                <input type="radio" name="q_rules" value="Так" checked>
+                                <span class="yes-pill" data-i18n="btn_yes">✅ Так</span>
+                            </label>
+                            <label class="yn-option">
+                                <input type="radio" name="q_rules" value="Ні">
+                                <span class="no-pill" data-i18n="btn_no">❌ Ні</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="q_bans">Чи отримували ви бани / варни на інших серверах?</label>
+                        <div class="yn-group">
+                            <label class="yn-option">
+                                <input type="radio" name="q_bans" value="Так">
+                                <span class="yes-pill" data-i18n="btn_yes">✅ Так</span>
+                            </label>
+                            <label class="yn-option">
+                                <input type="radio" name="q_bans" value="Ні" checked>
+                                <span class="no-pill" data-i18n="btn_no">❌ Ні</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="q_lead_exp">Чи був у вас досвід на посаді лідера або адміна?</label>
+                        <div class="yn-group">
+                            <label class="yn-option">
+                                <input type="radio" name="q_lead_exp" value="Так">
+                                <span class="yes-pill" data-i18n="btn_yes">✅ Так</span>
+                            </label>
+                            <label class="yn-option">
+                                <input type="radio" name="q_lead_exp" value="Ні" checked>
+                                <span class="no-pill" data-i18n="btn_no">❌ Ні</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="q_obzvon">Чи готові пройти голосовий обзвін у Discord?</label>
+                        <div class="yn-group">
+                            <label class="yn-option">
+                                <input type="radio" name="q_obzvon" value="Так" checked>
+                                <span class="yes-pill" data-i18n="btn_yes">✅ Так</span>
+                            </label>
+                            <label class="yn-option">
+                                <input type="radio" name="q_obzvon" value="Ні">
+                                <span class="no-pill" data-i18n="btn_no">❌ Ні</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-title" data-i18n="sec_text">4. Розгорнута інформація (заповнюється вручну)</div>
+
                 <div class="form-group">
-                    <label data-i18n="lbl_exp">Ваш досвід у RP, бажана фракція та чому саме ви:</label>
-                    <textarea id="exp" rows="4" style="resize: vertical;" placeholder="Напишіть, на яких проєктах грали, яку фракцію обрали та які маєте ідеї..." required></textarea>
+                    <label data-i18n="lbl_exp">Розкажіть про себе, ваш досвід у RP та ідеї для обраної ролі:</label>
+                    <textarea id="exp" rows="4" style="resize: vertical;" placeholder="Напишіть, на яких проєктах грали, які посади займали та чому саме ви підходите..." required></textarea>
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.05rem;" data-i18n="btn_submit">Сформувати заявку та перейти в Telegram</button>
@@ -359,6 +540,7 @@
 
 <script>
     const TELEGRAM_LINK = "ТВІЙ_ТЕЛЕГРАМ";
+    let currentLang = 'uk';
 
     const i18n = {
         uk: {
@@ -386,12 +568,33 @@
             leader_lbl: "Лідер:", owner_lbl: "Власник:", status_lbl: "Статус:", vacant: "Вакантно", soon: "З'явиться пізніше",
             apply_heading: "Анкета гравця / лідера",
             apply_sub: "Заповніть форму нижче. Після натискання кнопки текст заявки автоматично скопіюється в буфер обміну, і відкриється наш Telegram для відправки.",
+            sec_contacts: "1. Основна інформація та контакти",
+            sec_target: "2. Напрямок заявки та онлайн",
+            sec_yn: "3. Швидкі питання (оберіть Так або Ні)",
+            sec_text: "4. Розгорнута інформація (заповнюється вручну)",
             lbl_nick: "Ваш ігровий нікнейм (Ім'я_Прізвище):", lbl_age: "Ваш реальний вік (OOC):",
             lbl_tg: "Ваш Telegram (@username):", lbl_ds: "Ваш Discord (логін):",
-            lbl_role: "Куди подаєте заявку?", opt_1: "Вайтлист / Вступ у держ. фракцію",
-            opt_2: "Лідер фракції (СБУ, НПУ, ДБР, ДСНС, Уряд, ЗМІ)", opt_3: "Приватна компанія PaTecs (Патекс)",
-            opt_4: "Адміністратор / Хелпер", lbl_online: "Середній онлайн на день (годин):",
-            lbl_exp: "Ваш досвід у RP, бажана фракція та чому саме ви:",
+            lbl_role: "Куди саме ви подаєте анкету?",
+            opt_default: "-- Оберіть напрямок зі списку --",
+            grp_gen: "Загальне", grp_join: "Вступ у фракцію / компанію", grp_lead: "Посада Лідера фракції",
+            opt_wl: "Вайтлист / Звичайний гравець", opt_adm: "Адміністратор / Хелпер проєкту",
+            opt_j_sbu: "Вступ у СБУ (Служба безпеки)", opt_j_npu: "Вступ у НПУ (Національна Поліція)",
+            opt_j_dbr: "Вступ у ДБР (Бюро розслідувань)", opt_j_dsns: "Вступ у ДСНС (Рятувальники)",
+            opt_j_gov: "Вступ в Уряд (Правительство)", opt_j_zmi: "Вступ у ЗМІ (Медіа)",
+            opt_j_patecs: "Приватна компанія PaTecs (Патекс)",
+            opt_l_sbu: "Лідер фракції: СБУ", opt_l_npu: "Лідер фракції: НПУ",
+            opt_l_dbr: "Лідер фракції: ДБР", opt_l_dsns: "Лідер фракції: ДСНС",
+            opt_l_gov: "Лідер фракції: Уряд", opt_l_zmi: "Лідер фракції: ЗМІ",
+            lbl_online: "Середній онлайн на день:",
+            onl_1: "1–2 години на день", onl_2: "3–4 години на день", onl_3: "5–7 годин на день", onl_4: "8+ годин на день",
+            q_mic: "Чи є у вас робочий мікрофон?",
+            q_rp_exp: "Чи маєте ви вже досвід гри на RP-проєктах?",
+            q_rules: "Чи знаєте базові RP-терміни (DM, DB, MG, PG, RK)?",
+            q_bans: "Чи отримували ви бани / варни на інших серверах?",
+            q_lead_exp: "Чи був у вас досвід на посаді лідера або адміна?",
+            q_obzvon: "Чи готові пройти голосовий обзвін у Discord?",
+            btn_yes: "✅ Так", btn_no: "❌ Ні",
+            lbl_exp: "Розкажіть про себе, ваш досвід у RP та ідеї для обраної ролі:",
             btn_submit: "Сформувати заявку та перейти в Telegram",
             alert_ok: "✅ Заявку скопійовано! Тепер просто вставте її (Ctrl+V) у повідомлення в нашому Telegram."
         },
@@ -409,62 +612,131 @@
             rules_dev_desc: "Свод правил сервера сейчас пишется администрацией и скоро появится на сайте. Следите за анонсами в нашем Telegram и Discord!",
             factions_heading: "Фракции и организации сервера", badge_gov: "ГОС. СТРУКТУРА",
             badge_media: "МЕДИА / ИНФО", badge_private: "ЧАСТНАЯ КОМПАНИЯ", badge_dev: "В РАЗРАБОТКЕ / СКОРО",
-            sbu_title: "СБУ (Служба безопасности Украины)", sbu_desc: "Контрразведка, борьба с терроризмом, защита государственной безопасности и проведение секретных спецопераций.",
+            sbu_title: "СБУ (Служба безопасности Украины)", sbu_desc: "Контрразведка, борьба с терроризмом, защита госбезопасности и проведение секретных спецопераций.",
             npu_title: "НПУ (Национальная Полиция)", npu_desc: "Охрана общественного порядка, патрулирование города, контроль дорожного движения и задержание преступников.",
             dbr_title: "ГБР (Государственное бюро расследований)", dbr_desc: "Расследование преступлений, совершенных высокопоставленными чиновниками, судьями, правоохранителями и военными.",
-            dsns_title: "ГСЧС (Служба по чрезвычайным ситуациям)", dsns_desc: "Ликвидация пожаров, спасательные операции, разминирование территорий и помощь гражданам во время ЧС.",
-            gov_title: "Правительство", gov_desc: "Управление городом и областью, контроль бюджета, выдача лицензий, создание законов и организация мероприятий.",
+            dsns_title: "ГСЧС (Служба по чрезвычайным ситуациям)", dsns_desc: "Ликвидация пожаров, спасательные операции, разминирование территорий и помощь гражданам при ЧС.",
+            gov_title: "Правительство (Уряд)", gov_desc: "Управление городом и областью, контроль бюджета, выдача лицензий, создание законов и организация мероприятий.",
             zmi_title: "СМИ (Средства массовой информации)", zmi_desc: "Проведение прямых эфиров, репортажи с места событий, интервью с известными людьми и публикация объявлений.",
             patecs_desc: "Частная коммерческая корпорация. Оказание специализированных услуг, технологические разработки, логистика и бизнес-проекты.",
             nabu_title: "НАБУ (Национальное антикоррупционное бюро)", nabu_desc: "Фракция еще не добавлена на сервер и находится на этапе разработки. Будет открыта в будущих обновлениях проекта!",
             leader_lbl: "Лидер:", owner_lbl: "Владелец:", status_lbl: "Статус:", vacant: "Вакантно", soon: "Появится позже",
             apply_heading: "Анкета игрока / лидера",
             apply_sub: "Заполните форму ниже. После нажатия кнопки текст заявки автоматически скопируется в буфер обмена, и откроется наш Telegram для отправки.",
+            sec_contacts: "1. Основная информация и контакты",
+            sec_target: "2. Направление заявки и онлайн",
+            sec_yn: "3. Быстрые вопросы (выберите Да или Нет)",
+            sec_text: "4. Развернутая информация (заполняется вручную)",
             lbl_nick: "Ваш игровой никнейм (Имя_Фамилия):", lbl_age: "Ваш реальный возраст (OOC):",
             lbl_tg: "Ваш Telegram (@username):", lbl_ds: "Ваш Discord (логин):",
-            lbl_role: "Куда подаете заявку?", opt_1: "Вайтлист / Вступление в гос. фракцию",
-            opt_2: "Лидер фракции (СБУ, НПУ, ГБР, ГСЧС, Правительство, СМИ)", opt_3: "Частная компания PaTecs (Патекс)",
-            opt_4: "Администратор / Хелпер", lbl_online: "Средний онлайн в день (часов):",
-            lbl_exp: "Ваш опыт в RP, желаемая фракция и почему именно вы:",
+            lbl_role: "Куда именно вы подаете анкету?",
+            opt_default: "-- Выберите направление из списка --",
+            grp_gen: "Общее", grp_join: "Вступление во фракцию / компанию", grp_lead: "Должность Лидера фракции",
+            opt_wl: "Вайтлист / Обычный игрок", opt_adm: "Администратор / Хелпер проекта",
+            opt_j_sbu: "Вступление в СБУ (Служба безопасности)", opt_j_npu: "Вступление в НПУ (Национальная Полиция)",
+            opt_j_dbr: "Вступление в ГБР (Бюро расследований)", opt_j_dsns: "Вступление в ГСЧС (Спасатели)",
+            opt_j_gov: "Вступление в Правительство", opt_j_zmi: "Вступление в СМИ (Медиа)",
+            opt_j_patecs: "Частная компания PaTecs (Патекс)",
+            opt_l_sbu: "Лидер фракции: СБУ", opt_l_npu: "Лидер фракции: НПУ",
+            opt_l_dbr: "Лидер фракции: ГБР", opt_l_dsns: "Лидер фракции: ГСЧС",
+            opt_l_gov: "Лидер фракции: Правительство", opt_l_zmi: "Лидер фракции: СМИ",
+            lbl_online: "Средний онлайн в день:",
+            onl_1: "1–2 часа в день", onl_2: "3–4 часа в день", onl_3: "5–7 часов в день", onl_4: "8+ часов в день",
+            q_mic: "Есть ли у вас рабочий микрофон?",
+            q_rp_exp: "Есть ли у вас опыт игры на RP-проектах?",
+            q_rules: "Знаете ли вы базовые RP-термины (DM, DB, MG, PG, RK)?",
+            q_bans: "Получали ли вы баны / варны на других серверах?",
+            q_lead_exp: "Был ли у вас опыт на посту лидера или админа?",
+            q_obzvon: "Готовы ли пройти голосовой обзвон в Discord?",
+            btn_yes: "✅ Да", btn_no: "❌ Нет",
+            lbl_exp: "Расскажите о себе, вашем опыте в RP и идеях для выбранной роли:",
             btn_submit: "Сформировать заявку и перейти в Telegram",
             alert_ok: "✅ Заявка скопирована! Теперь просто вставьте ее (Ctrl+V) в сообщение в нашем Telegram."
         }
     };
 
-    function openTab(tabId, btn) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    function openTab(tabId, btnElement) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('nav .tab-btn').forEach(btn => btn.classList.remove('active'));
         document.getElementById(tabId).classList.add('active');
-        if (btn) btn.classList.add('active');
+        if (btnElement) btnElement.classList.add('active');
     }
 
-    function setLang(lang, btn) {
-        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
-        btn.classList.add('active');
+    function setLang(lang, btnElement) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (i18n[lang][key]) el.textContent = i18n[lang][key];
+            if (i18n[lang] && i18n[lang][key]) {
+                el.textContent = i18n[lang][key];
+            }
         });
+
+        document.querySelectorAll('[data-i18n-group]').forEach(el => {
+            const key = el.getAttribute('data-i18n-group');
+            if (i18n[lang] && i18n[lang][key]) {
+                el.setAttribute('label', i18n[lang][key]);
+            }
+        });
+    }
+
+    function getRadioVal(name) {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : "—";
     }
 
     function handleApply(e) {
         e.preventDefault();
-        const formText = 
-            `📋 НОВА ЗАЯВКА | ZAPORIZHZHIA RP\n` +
-            `━━━━━━━━━━━━━━━━━━━━\n` +
-            `👤 Нікнейм: ${document.getElementById('nick').value}\n` +
-            `🎂 Вік (OOC): ${document.getElementById('age').value}\n` +
-            `📱 Telegram: ${document.getElementById('tgUser').value}\n` +
-            `💬 Discord: ${document.getElementById('dsUser').value}\n` +
-            `🎯 Напрямок: ${document.getElementById('roleSelect').value}\n` +
-            `⏱ Онлайн: ${document.getElementById('online').value}\n` +
-            `📝 Досвід та деталі:\n${document.getElementById('exp').value}`;
+        
+        const nick = document.getElementById('nick').value.trim();
+        const age = document.getElementById('age').value.trim();
+        const tg = document.getElementById('tgUser').value.trim();
+        const ds = document.getElementById('dsUser').value.trim();
+        const role = document.getElementById('roleSelect').value;
+        const online = document.getElementById('online').value;
+        const exp = document.getElementById('exp').value.trim();
 
-        navigator.clipboard.writeText(formText).then(() => {
-            document.getElementById('successAlert').style.display = 'block';
-            if (TELEGRAM_LINK && TELEGRAM_LINK !== "ТВІЙ_ТЕЛЕГРАМ") {
-                setTimeout(() => window.open(TELEGRAM_LINK, '_blank'), 800);
-            }
+        const mic = getRadioVal('q_mic');
+        const rpExp = getRadioVal('q_rp_exp');
+        const rules = getRadioVal('q_rules');
+        const bans = getRadioVal('q_bans');
+        const leadExp = getRadioVal('q_lead_exp');
+        const obzvon = getRadioVal('q_obzvon');
+
+        const text = `📋 НОВА ЗАЯВКА — ZAPORIZHZHIA RP
+━━━━━━━━━━━━━━━━━━━━
+👤 Нікнейм: ${nick}
+🎂 Вік (OOC): ${age}
+📱 Telegram: ${tg}
+💬 Discord: ${ds}
+
+🎯 Напрямок: ${role}
+⏱ Середній онлайн: ${online}
+
+📌 Бліц-опитування:
+• Робочий мікрофон: ${mic}
+• Досвід на RP-проєктах: ${rpExp}
+• Знання RP-термінів: ${rules}
+• Бани / варни в минулому: ${bans}
+• Досвід лідера / адміна: ${leadExp}
+• Готовність до обзвону в Discord: ${obzvon}
+
+📝 Про себе, досвід та ідеї:
+${exp}
+━━━━━━━━━━━━━━━━━━━━`;
+
+        navigator.clipboard.writeText(text).then(() => {
+            const alertBox = document.getElementById('successAlert');
+            alertBox.style.display = 'block';
+            setTimeout(() => {
+                if (TELEGRAM_LINK && TELEGRAM_LINK !== "ТВІЙ_ТЕЛЕГРАМ") {
+                    window.open(TELEGRAM_LINK, '_blank');
+                }
+            }, 800);
+        }).catch(() => {
+            alert("Скопіюйте вашу заявку вручну:\n\n" + text);
         });
     }
 </script>
